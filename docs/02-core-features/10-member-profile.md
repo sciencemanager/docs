@@ -64,7 +64,7 @@ Es la portada del perfil, en **dos columnas** (con menos de 1100 px de ancho se 
 
 - **Datos personales:** **Nombre**, **Apellidos**, **Segundo apellido**, **Correo electrónico**, **ORCID**, **ResearcherID (WOS)**, **Director / supervisor**, **Institución actual** (la afiliación actual según el proveedor; si hay varias, las demás aparecen al pasar el ratón sobre «+N») y un enlace **Ver perfil** al perfil de autor en OpenAlex. En una fila a todo el ancho, **Firmas de autor**: todos los nombres con los que esta persona figura como autora en publicaciones y trabajos (los registros de *Autores* vinculados a su usuario), separados por «·».
 - **Publicaciones más relevantes:** tres publicaciones de Science Manager con año, autores, revista, citas, cuartil JCR, JIF, tipo y *Open Access*. Arriba tienes un **buscador** y los desplegables de **Año**, **Tipo** (solo los valores que esa persona tiene) y orden (**Más relevantes: citas**, **Más recientes**, **Más antiguas**). **Ver todas las publicaciones →** abre la sección Publicaciones.
-- **Sexenios:** contadores de **Investigación** y **Transferencia** del perfil; la zona de progreso muestra **Próximamente**.
+- **Sexenios:** contadores de sexenios **Investigación** y **Transferencia** concedidos, el próximo sexenio de investigación con su estado y una barra de avance. Al pulsarla se abre la pestaña **Sexenios**; consulta [Sexenios](./12-sexenios.md).
 
 **Columna derecha**
 
