@@ -116,12 +116,12 @@ test('08 new publication from DOI', async ({ page }) => {
 test('09 publication detail', async ({ page }) => {
   await page.goto(`${BASE}/${GROUP}/publications`);
   await settle(page);
-  // Pick a publication that already has OpenAlex data so the "Citas en OpenAlex" panel shows.
-  await page.getByRole('link', { name: /Exfoliation of Graphite/ }).first().click();
+  // A publication with journal indicators and associated projects. The demo has no OpenAlex
+  // data, so the "Citas en OpenAlex" panel (own section of the page) is not part of this image.
+  await page.getByRole('link', { name: /Synthesis of ZnO/ }).first().click();
   await page.waitForURL(/\/publications\/[^/]+$/);
   await expect(page.getByText('Cargando publicación')).toHaveCount(0, { timeout: 15_000 });
   await expect(page.getByText('Proyectos asociados')).toBeVisible();
-  await expect(page.getByText('Citas en OpenAlex')).toBeVisible();
   await settle(page);
   await page.mouse.move(700, 700);
   await shot(page, `${OUT}/02-core-features/09-publication-detail.png`);
@@ -153,7 +153,8 @@ async function openEvent(page: Page, typeLabel: 'Congreso' | 'Divulgación') {
   const withContributions = rows.filter({ hasNot: page.locator('td:last-child:has-text("0")') });
   await ((await withContributions.count()) > 0 ? withContributions.first() : rows.first()).click();
   await page.waitForURL(/\/events\/[^/]+$/);
-  await expect(page.getByText(/Nº de contribuciones: \d/)).toBeVisible({ timeout: 15_000 });
+  // The header shows "N contribuciones" since the events redesign (2026-11-08).
+  await expect(page.getByText(/^\d+ contribuci(ón|ones)$/)).toBeVisible({ timeout: 15_000 });
   await settle(page);
   return page.url().split('/events/')[1];
 }
@@ -213,7 +214,8 @@ test('16 + 17 new contribution conference / divulgation', async ({ page }) => {
 
 test('18 contribution detail with economic data', async ({ page }) => {
   await openEvent(page, 'Congreso');
-  await page.locator('table tbody tr').first().click();
+  // Rows no longer navigate on click (events redesign): the title is the link.
+  await page.locator('table tbody tr').first().getByRole('link').first().click();
   await page.waitForURL(/\/contributions\/[^/]+$/);
   await expect(page.getByRole('heading', { name: 'Datos económicos' })).toBeVisible({ timeout: 15_000 });
   await settle(page);

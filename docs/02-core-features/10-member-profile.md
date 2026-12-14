@@ -18,7 +18,7 @@ El nombre en la dirección es un identificador legible (*slug*). Los enlaces ant
 
 ## 🧱 Estructura del perfil \{#estructura-del-perfil}
 
-Bajo la cabecera con el avatar y el nombre de la persona, las secciones se abren desde el menú **⋮** (a la derecha del nombre): nueve secciones, más una décima, **CV**, que solo ven la propia persona, los **Reviewer** y los **Manager**. La propia persona también tiene **CV** en el menú lateral, bajo *Mi cuenta*.
+Bajo la cabecera con el avatar y el nombre de la persona, las secciones se abren desde el menú **⋮** (a la derecha del nombre): diez secciones, más una undécima, **CV**, que solo ven la propia persona, los **Reviewer** y los **Manager**. La propia persona también tiene **CV** en el menú lateral, bajo *Mi cuenta*.
 
 | Sección | Qué contiene | Dirección |
 |---|---|---|
@@ -31,6 +31,7 @@ Bajo la cabecera con el avatar y el nombre de la persona, las secciones se abren
 | **Patentes** | Patentes en las que figura como autor o inventor. | `…/patents` |
 | **Capítulos de libro** | Capítulos de libro en los que figura como autor. | `…/book-chapters` |
 | **Vinculaciones** | Contratos con el grupo. | `…/employment-records` |
+| **Sexenios** | Sexenios de investigación y de transferencia, y su justificación. | `…/sexenios` |
 | **CV** | Currículums generados a partir de todos los datos anteriores. | `…/cv` |
 
 Si escribes una sección que no existe, se muestra **Detalles**.
@@ -49,7 +50,8 @@ flowchart LR
     P --> T7["💡 Patentes"] --> M7(["Patentes"])
     P --> T8["📖 Capítulos de libro"] --> M8(["Capítulos de Libro"])
     P --> T9["📑 Vinculaciones"] --> M9(["Vinculación con el Equipo"])
-    P --> T10["📄 CV"] --> M10(["Currículum (CV)"])
+    P --> T10["🏅 Sexenios"] --> M10(["Sexenios"])
+    P --> T11["📄 CV"] --> M11(["Currículum (CV)"])
 ```
 
 ### Cabecera: avatar, nombre y categoría \{#cabecera}
@@ -93,7 +95,7 @@ Si la persona aún no tiene perfil académico, no se muestran los identificadore
 
 ## 📚 Publicaciones \{#publicaciones}
 
-Es **exactamente la misma tabla** del módulo [Publicaciones](./publications), limitada a esta persona: con su cuadro de búsqueda (título o DOI), el panel de filtros, la tabla (**Título**, **Autores**, **Revista**, **Año**, **Citas** y **Fecha de creación**) y la paginación. Un candado verde indica acceso abierto. Igual que en el listado general, solo el título (abre la publicación) y la revista (abre su ficha) son enlaces.
+Es **exactamente la misma tabla** del módulo [Publicaciones](./publications), limitada a esta persona: con su cuadro de búsqueda (título o DOI), el panel de filtros, la tabla (**Título**, **Autores**, **Revista**, **Año** y **Citas**; con **Columnas** se activan **Tipo**, **DOI** y **Fecha de creación**), el selector **Tabla / Tarjetas** y la paginación. Un candado verde indica acceso abierto. Igual que en el listado general, solo el título (abre la publicación) y la revista (abre su ficha) son enlaces.
 
 ![Publicaciones de un miembro (vista de User)](/img/docs/publications/member-publications-user.png)
 *Pestaña **Publicaciones**, vista de User.*
@@ -108,7 +110,7 @@ Se buscan por la **persona**, no por un nombre concreto: si firma con variantes 
 
 ## 🗂️ Proyectos \{#proyectos}
 
-Lista los proyectos en los que la persona tiene una participación activa, ya sea como **IP**, como miembro del **equipo de investigación** o del **equipo de trabajo**. Es la misma tabla que el módulo [Proyectos](./01-projects.md): **Código**, **Título y entidad** (con su estado), **IP**, **Importe** y **Avance**, con el menú de tres puntos de cada fila.
+Lista los proyectos en los que la persona tiene una participación activa, ya sea como **IP**, como miembro del **equipo de investigación** o del **equipo de trabajo**. Es la misma tabla que el módulo [Proyectos](./01-projects.md): **Título** (con la entidad financiadora y el código), **IP**, **Fechas**, **Estado**, **Importe** y **Avance**, con los filtros rápidos **Activos**, **Pendientes** y **Finalizados**, el botón **Más filtros** y el menú de tres puntos de cada fila.
 
 ![Proyectos de Carlos García López](/img/docs/02-core-features/58-member-profile-projects.png)
 *Pestaña **Proyectos**: se incluyen los proyectos finalizados y los activos.*
@@ -117,7 +119,7 @@ La columna **IP** muestra las iniciales de los investigadores principales del pr
 
 ## 🎤 Eventos \{#eventos}
 
-Recoge todas sus contribuciones a congresos y actividades de divulgación, con independencia del evento. Para cada una se ve el **Congreso o evento** (tipo, ámbito, fechas y lugar), la **Contribución**, los **Autores**, el **Tipo** de participación y el **Proyecto que financia la dieta**. Pulsa una fila para abrir la contribución. Más información en [Eventos y Divulgación](./05-events.md).
+Recoge todas sus contribuciones a congresos y actividades de divulgación, con independencia del evento. Para cada una se ve la **Contribución**, el **Congreso o evento** (con sus fechas), los **Autores**, la **Participación** y la **Economía**. Arriba hay un selector de vista, un cuadro de búsqueda y un panel de filtros. Pulsa una fila para abrir la contribución. Más información en [Eventos y Divulgación](./05-events.md).
 
 ![Eventos de Carlos García López](/img/docs/02-core-features/59-member-profile-events.png)
 *Pestaña **Eventos**: una ponencia invitada en un congreso y una mesa redonda de divulgación.*
@@ -135,6 +137,10 @@ Igual que en Publicaciones, la búsqueda se hace por la **persona**, no por un n
 Es el mismo explorador del módulo [Capítulos de Libro](./07-book-chapters.md), limitado a los capítulos en los que la persona figura como autor. La tabla muestra el **título del capítulo**, los **autores**, el **título del libro** y el **año**, con su cuadro de búsqueda, filtros y paginación.
 
 Desde aquí no se pueden crear capítulos; para ello usa el módulo de Capítulos de Libro.
+
+## 🏅 Sexenios \{#sexenios}
+
+Reúne los sexenios de **investigación** y de **transferencia** de la persona en una línea temporal, con los periodos concedidos, denegados, solicitados y en preparación. Cualquier miembro del grupo ve el resumen; el detalle (documentos y justificación) solo lo ven la propia persona y los **Manager**. Cómo se registran y cómo se prepara la justificación: [Sexenios](./12-sexenios.md).
 
 ## 🎓 Perfil académico y Estancias \{#perfil-académico-y-estancias}
 
@@ -158,7 +164,7 @@ Consulta qué es cada rol en [Modelo de Roles y Accesos](../01-getting-started/0
 
 | Acción | Quién puede |
 |---|---|
-| Ver **Detalles**, **Perfil académico**, **Proyectos**, **Publicaciones**, **Eventos**, **Estancias**, **Patentes** y **Capítulos de libro** | Cualquier usuario del grupo |
+| Ver **Detalles**, **Perfil académico**, **Proyectos**, **Publicaciones**, **Eventos**, **Estancias**, **Patentes**, **Capítulos de libro** y el resumen de **Sexenios** | Cualquier usuario del grupo |
 | Ver **Nacionalidad**, **DNI** y **Fecha de nacimiento** | **Reviewer**, **Manager** y la propia persona |
 | Ver y generar el **CV** de una persona | **Reviewer**, **Manager** y la propia persona (borrarlo: **Manager** y la propia persona) |
 | Ver las **Vinculaciones** de una persona | **Manager**, la propia persona y el **IP** que la supervisa actualmente |
