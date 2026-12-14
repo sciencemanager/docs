@@ -77,3 +77,18 @@ test('62 profile employment records (Manager)', async ({ page }) => {
   await open(page, '/employment-records', 'manager@sciencemanager.demo');
   await shot(page, `${OUT}/62-member-profile-employment.png`);
 });
+
+// Publications tab by role. Files live in the Publications folder and are
+// embedded by 10-member-profile.md (they had no generator before 2026-12-14).
+const PUBS_OUT = 'static/img/docs/publications';
+for (const [role, email] of [
+  ['user', 'user@sciencemanager.demo'],
+  ['contributor', 'researcher0@sciencemanager.demo'],
+  ['manager', 'manager@sciencemanager.demo'],
+] as const) {
+  test(`profile publications (${role})`, async ({ page }) => {
+    await open(page, '/publications', email);
+    await expect(page.locator('table tbody tr').first()).toBeVisible({ timeout: 15_000 });
+    await shot(page, `${PUBS_OUT}/member-publications-${role}.png`);
+  });
+}
