@@ -9,5 +9,6 @@ RUN npm run build
 # --- Serve stage ---
 FROM nginx:1.27-alpine
 COPY --from=build /app/build /usr/share/nginx/html/docs
+COPY presentacion /usr/share/nginx/html/presentacion
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Science Manager · presentación interactiva</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <header id="top"><div id="crumb"></div><div id="dots"></div></header>
+    <div id="frame"><div id="cam"><div id="screen"></div></div><div id="lyrbar" aria-label="Capturas de este paso"></div></div>
+    <div id="txt" aria-live="polite"><h2 id="tcap"></h2><p id="tsub"></p></div>
+    <div id="badge"></div>
+    <div id="hint">→ siguiente · ← anterior · I índice · B ocultar id</div>
+  </div>
+  <div id="bar">
+    <button id="prev" title="Paso anterior (←)">‹</button>
+    <button id="next" title="Paso siguiente (→)">›</button>
+    <div id="segs" role="tablist"></div>
+    <button id="idx" title="Índice (I)">Índice</button>
+  </div>
+  <aside id="index" hidden><h2>Índice</h2><ol id="list"></ol></aside>
+</div>
+<script src="ui.js"></script>
+<script src="scenes.js"></script>
+<script src="scenes2.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
