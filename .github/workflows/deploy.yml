@@ -64,29 +64,9 @@ jobs:
     environment: production
 
     steps:
-      # Refresca ghcr-pull-secret con el GITHUB_TOKEN efímero del propio run,
-      # evitando depender de un PAT de larga duración que expira/rota.
-      - name: Refresh GHCR pull secret
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          envs: GHCR_ACTOR,GHCR_TOKEN
-          script: |
-            set -e
-            export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-            echo "==> Refreshing ghcr-pull-secret"
-            kubectl -n science-manager create secret docker-registry ghcr-pull-secret \
-              --docker-server=ghcr.io \
-              --docker-username="$GHCR_ACTOR" \
-              --docker-password="$GHCR_TOKEN" \
-              --docker-email=admin@sciencemanager.cloud \
-              --dry-run=client -o yaml | kubectl apply -f -
-        env:
-          GHCR_ACTOR: ${{ github.actor }}
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+      # ghcr-pull-secret lo comparten todos los pods y lo mantiene solo el deploy
+      # de core/ (GHCR_PULL_TOKEN). No sobrescribirlo aquí: el GITHUB_TOKEN caduca
+      # al acabar el job y deja a los CronJobs sin poder descargar su imagen.
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
         with:
