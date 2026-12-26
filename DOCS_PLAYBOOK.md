@@ -4,7 +4,9 @@
 **Ámbito:** `docs/` (Docusaurus 3.10). Este archivo vive en la raíz de `docs/`, **fuera de `docs/docs/`**, así que no aparece en el sidebar público.
 
 Referencia ya hecha con este estándar: [Panel Principal](docs/01-getting-started/04-dashboard.md) y [Proyectos de Investigación](docs/02-core-features/01-projects.md). Ante la duda, copia su estructura.
-Plan general y decisiones de negocio (roles, fases): [PLAN_DOCUMENTATION_PLAYWRIGHT.md](PLAN_DOCUMENTATION_PLAYWRIGHT.md).
+Plan general y decisiones de negocio (roles, fases): [PLAN_DOCUMENTATION_PLAYWRIGHT_20261001.md](../memories/PLANS/others/PLAN_DOCUMENTATION_PLAYWRIGHT_20261001.md).
+
+Este repositorio solo guarda documentación para el usuario final. Planes, auditorías, ADR y mock-ups de agentes van en `memories/` del repositorio principal, nunca aquí (`CLAUDE.md`).
 
 ---
 
@@ -94,7 +96,7 @@ Etiquetas reales de la UI: `group/src/locales/es.json`. Rutas: `group/src/routes
 
 ### Roles
 
-La jerarquía real es lineal: `ADMIN → MANAGER → REVIEWER → CONTRIBUTOR → USER`. Solo se documentan los 4 roles operativos; `ADMIN` únicamente como nota técnica. Verifica el permiso exacto de cada acción antes de afirmarlo (hay discrepancias conocidas, ver §3 de `PLAN_DOCUMENTATION_PLAYWRIGHT.md`).
+La jerarquía real es lineal: `ADMIN → MANAGER → REVIEWER → CONTRIBUTOR → USER`. Solo se documentan los 4 roles operativos; `ADMIN` únicamente como nota técnica. Verifica el permiso exacto de cada acción antes de afirmarlo (hay discrepancias conocidas, ver §3 de `memories/PLANS/others/PLAN_DOCUMENTATION_PLAYWRIGHT_20261001.md`).
 
 ---
 
